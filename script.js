@@ -226,6 +226,9 @@ document.addEventListener('DOMContentLoaded', () => {
             
             translatedAudioUrl = result.url;
             playTranslationBtn.disabled = false;
+            
+            // Automatically play the audio once it's generated
+            playTranslatedAudio();
         } catch (error) {
             console.error('Text-to-speech error:', error);
             alert('Failed to generate speech from translation.');
@@ -234,12 +237,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Play translated audio
-    playTranslationBtn.addEventListener('click', () => {
+    playTranslationBtn.addEventListener('click', playTranslatedAudio);
+    
+    // Function to play the translated audio
+    function playTranslatedAudio() {
         if (translatedAudioUrl) {
             const audio = new Audio(translatedAudioUrl);
             audio.play();
         }
-    });
+    }
 
     // Helper function to get language name from code
     function getLanguageName(code) {
@@ -247,4 +253,3 @@ document.addEventListener('DOMContentLoaded', () => {
         return language ? language.name : code;
     }
 });
-
