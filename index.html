@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Translator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div id="welcome-screen">
+            <h1>Voice Translator</h1>
+            <p>Speak in one language, hear it in another!</p>
+            <button id="start-experience" class="primary-button">Start Experience</button>
+        </div>
+
+        <div id="translator-app" class="hidden">
+            <div class="language-selection">
+                <div class="language-selector">
+                    <label for="source-language">Your language:</label>
+                    <select id="source-language"></select>
+                </div>
+                <div class="swap-icon">⇄</div>
+                <div class="language-selector">
+                    <label for="target-language">Translate to:</label>
+                    <select id="target-language"></select>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <div class="text-input">
+                    <textarea id="input-text" placeholder="Type your text here or use the microphone button..."></textarea>
+                </div>
+                <div class="voice-controls">
+                    <button id="record-button" class="record-button">
+                        <span>Hold to Speak</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="translate-button" class="primary-button">Translate</button>
+            </div>
+
+            <div class="output-section">
+                <div class="translation-result">
+                    <h3>Translation:</h3>
+                    <p id="translation-text"></p>
+                </div>
+                <div class="audio-controls">
+                    <button id="play-translation" class="play-button" disabled>
+                        <span>Play</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
