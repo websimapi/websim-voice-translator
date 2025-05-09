@@ -34,6 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
         { code: 'hi', name: 'Hindi' }
     ];
 
+    // Gender selectors
+    const sourceGenderMale = document.getElementById('source-male');
+    const sourceGenderFemale = document.getElementById('source-female');
+    const targetGenderMale = document.getElementById('target-male');
+    const targetGenderFemale = document.getElementById('target-female');
+
     // Populate language selectors
     languages.forEach(lang => {
         const sourceOption = document.createElement('option');
@@ -112,6 +118,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const tempLang = sourceLanguageSelect.value;
         sourceLanguageSelect.value = targetLanguageSelect.value;
         targetLanguageSelect.value = tempLang;
+
+        // Also swap gender selection
+        const tempGender = sourceGenderMale.checked ? 'male' : 'female';
+        if (targetGenderMale.checked) {
+            sourceGenderMale.checked = true;
+        } else {
+            sourceGenderFemale.checked = true;
+        }
+
+        if (tempGender === 'male') {
+            targetGenderMale.checked = true;
+        } else {
+            targetGenderFemale.checked = true;
+        }
 
         if (isTwoWayMode) {
             updateSpeakerUI();
@@ -231,16 +251,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function translateText(text) {
         // Get the correct source and target languages based on current speaker
-        let sourceLanguage, targetLanguage;
+        let sourceLanguage, targetLanguage, targetGender;
 
         if (isTwoWayMode && currentSpeaker === 2) {
             // For speaker 2, we reverse the direction
             sourceLanguage = targetLanguageSelect.value;
             targetLanguage = sourceLanguageSelect.value;
+            targetGender = sourceGenderMale.checked ? 'male' : 'female';
         } else {
             // Normal direction (speaker 1 or one-way mode)
             sourceLanguage = sourceLanguageSelect.value;
             targetLanguage = targetLanguageSelect.value;
+            targetGender = targetGenderMale.checked ? 'male' : 'female';
         }
 
         try {
@@ -262,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
             translationText.textContent = translatedText;
 
             // Generate speech from translated text
-            await textToSpeech(translatedText, targetLanguage);
+            await textToSpeech(translatedText, targetLanguage, targetGender);
         } catch (error) {
             console.error('Translation error:', error);
             translationText.textContent = 'Error during translation. Please try again.';
@@ -270,10 +292,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    async function textToSpeech(text, language) {
+    async function textToSpeech(text, language, gender) {
         try {
             // Use websim.textToSpeech to convert the translated text to speech
-            const gender = 'female'; // Default gender, could be made user-selectable
             const result = await websim.textToSpeech({
                 text: text,
                 voice: `${language}-${gender}`

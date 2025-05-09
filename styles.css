@@ -103,6 +103,24 @@ body {
     width: 45%;
 }
 
+.gender-selector {
+    margin-top: 10px;
+}
+
+.gender-selector label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-group input[type="radio"] {
+    margin-right: 5px;
+}
+
 .swap-icon {
     cursor: pointer;
     font-size: 1.5rem;
@@ -268,7 +286,7 @@ textarea {
     
     .language-selector {
         width: 100%;
-        margin-bottom: 12px;
+        margin-bottom: 16px;
     }
     
     .swap-icon {
@@ -279,5 +297,8 @@ textarea {
     .mode-toggle {
         flex-direction: column;
     }
+    
+    .radio-group {
+        justify-content: center;
+    }
 }
-
