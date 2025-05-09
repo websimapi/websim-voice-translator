@@ -51,6 +51,10 @@ body {
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 .primary-button:hover {
@@ -64,6 +68,28 @@ body {
 
 .hidden {
     display: none;
+}
+
+.mode-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.mode-button {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #0066cc;
+    background-color: white;
+    color: #0066cc;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.mode-button.active {
+    background-color: #0066cc;
+    color: white;
 }
 
 .language-selection {
@@ -92,6 +118,53 @@ select {
     background-color: #f9f9f9;
 }
 
+.conversation-status {
+    background-color: #f0f7ff;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.current-speaker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.speaker-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.speaker-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+}
+
+.speaker1-icon {
+    background-color: #0066cc;
+}
+
+.speaker2-icon {
+    background-color: #ff9500;
+}
+
+.speaker-label {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
 .input-section {
     margin-bottom: 20px;
 }
@@ -113,7 +186,7 @@ textarea {
 }
 
 .record-button {
-    width: 150px;
+    min-width: 150px;
     height: 50px;
     border-radius: 50px;
     background-color: #f2f2f2;
@@ -121,13 +194,21 @@ textarea {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 8px;
     cursor: pointer;
     transition: all 0.3s;
+    padding: 0 16px;
 }
 
 .record-button.recording {
     background-color: #ff3b30;
     color: white;
+}
+
+.mic-icon, .translate-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
 }
 
 .action-buttons {
@@ -193,6 +274,10 @@ textarea {
     .swap-icon {
         transform: rotate(90deg);
         margin: 10px 0;
+    }
+
+    .mode-toggle {
+        flex-direction: column;
     }
 }
 

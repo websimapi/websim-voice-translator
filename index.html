@@ -15,6 +15,11 @@
         </div>
 
         <div id="translator-app" class="hidden">
+            <div class="mode-toggle">
+                <button id="one-way-mode" class="mode-button active">One-way Translation</button>
+                <button id="two-way-mode" class="mode-button">Two-way Conversation</button>
+            </div>
+
             <div class="language-selection">
                 <div class="language-selector">
                     <label for="source-language">Your language:</label>
@@ -27,19 +32,32 @@
                 </div>
             </div>
 
+            <div id="conversation-status" class="hidden">
+                <div class="current-speaker">
+                    <div class="speaker-indicator">
+                        <div class="speaker-icon speaker1-icon">1</div>
+                        <div class="speaker-label">Speak in <span id="speaker1-language">English</span></div>
+                    </div>
+                </div>
+            </div>
+
             <div class="input-section">
                 <div class="text-input">
                     <textarea id="input-text" placeholder="Type your text here or use the microphone button..."></textarea>
                 </div>
                 <div class="voice-controls">
                     <button id="record-button" class="record-button">
+                        <img src="/mic_icon.png" alt="Microphone" class="mic-icon">
                         <span>Hold to Speak</span>
                     </button>
                 </div>
             </div>
 
             <div class="action-buttons">
-                <button id="translate-button" class="primary-button">Translate</button>
+                <button id="translate-button" class="primary-button">
+                    <img src="/translate_icon.png" alt="Translate" class="translate-icon">
+                    <span>Translate</span>
+                </button>
             </div>
 
             <div class="output-section">
