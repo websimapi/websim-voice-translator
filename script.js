@@ -64,6 +64,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let audioContext;
     let audioBlob;
     let translatedAudioUrl = null;
+    let recognition;
+    let isRealTimeRecognition = false;
 
     // Two-way conversation variables
     let isTwoWayMode = false;
@@ -77,6 +79,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Request microphone permission
             await navigator.mediaDevices.getUserMedia({ audio: true });
+
+            // Initialize speech recognition if available
+            initializeSpeechRecognition();
 
             // Show the translator app
             welcomeScreen.classList.add('hidden');
@@ -154,6 +159,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (isRecording) return;
 
+        // Clear the input text for new recording
+        inputText.value = '';
+
+        // Try to use Web Speech API first
+        if (recognition && !isRealTimeRecognition) {
+            startRealTimeRecognition();
+            return;
+        }
+
+        // Fallback to MediaRecorder if Web Speech API is not available
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             isRecording = true;
@@ -190,6 +205,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function stopRecording(e) {
         e.preventDefault();
 
+        // Stop real-time recognition
+        if (isRealTimeRecognition && recognition) {
+            stopRealTimeRecognition();
+            return;
+        }
+
         if (!isRecording || !mediaRecorder) return;
 
         recordButton.classList.remove('recording');
@@ -197,6 +218,99 @@ document.addEventListener('DOMContentLoaded', () => {
         isRecording = false;
 
         mediaRecorder.stop();
+    }
+
+    // Initialize speech recognition
+    function initializeSpeechRecognition() {
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            
+            recognition.onresult = function(event) {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                inputText.value = transcript;
+            };
+
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                if (event.error === 'no-speech') {
+                    // Don't show error for no speech, just continue
+                    return;
+                }
+                stopRealTimeRecognition();
+            };
+
+            recognition.onend = function() {
+                if (isRealTimeRecognition) {
+                    // Restart recognition if we're still supposed to be recording
+                    recognition.start();
+                }
+            };
+        }
+    }
+
+    function startRealTimeRecognition() {
+        if (!recognition) return;
+
+        // Set the language for recognition
+        const sourceLanguage = isTwoWayMode && currentSpeaker === 2 ? 
+            targetLanguageSelect.value : sourceLanguageSelect.value;
+        
+        // Map common language codes to speech recognition locales
+        const langMap = {
+            'en': 'en-US',
+            'es': 'es-ES',
+            'fr': 'fr-FR',
+            'de': 'de-DE',
+            'it': 'it-IT',
+            'pt': 'pt-PT',
+            'ru': 'ru-RU',
+            'zh': 'zh-CN',
+            'ja': 'ja-JP',
+            'ko': 'ko-KR',
+            'ar': 'ar-SA',
+            'hi': 'hi-IN'
+        };
+
+        recognition.lang = langMap[sourceLanguage] || 'en-US';
+        
+        isRealTimeRecognition = true;
+        recordButton.classList.add('recording');
+        recordButton.querySelector('span').textContent = 'Listening...';
+        
+        try {
+            recognition.start();
+        } catch (error) {
+            console.error('Error starting speech recognition:', error);
+            stopRealTimeRecognition();
+        }
+    }
+
+    function stopRealTimeRecognition() {
+        if (!recognition || !isRealTimeRecognition) return;
+
+        isRealTimeRecognition = false;
+        recordButton.classList.remove('recording');
+        recordButton.querySelector('span').textContent = 'Hold to Speak';
+        
+        try {
+            recognition.stop();
+        } catch (error) {
+            console.error('Error stopping speech recognition:', error);
+        }
+
+        // Auto-translate after transcription in two-way mode
+        if (isTwoWayMode && inputText.value.trim()) {
+            setTimeout(() => {
+                translateButton.click();
+            }, 500);
+        }
     }
 
     async function speechToText(audioBlob) {
